@@ -1,0 +1,30 @@
+hogmans-curse:
+  immersive-mode: true
+
+  radius: 15
+  curse-threshold: 8192
+  increase-per-pig: 1
+  curse-increase-cap: -1
+  punch-increase: 8
+  kill-increase: 16
+
+  decay-per-tick: 1
+  decay-when-cursed: -1
+  carrot-decay: 16
+  gold-carrot-decay: 256
+  great-hog-milk-decay: 2048
+  great-hog-milk-instant-decay: 2048
+
+  pig-sound-min-seconds: 120
+  pig-sound-max-seconds: 1200
+  curse-spawn-hog-odds: 20
+  curse-spawn-great-hog-odds: 4
+
+  great-hog-spawn-odds: 512
+  great-hog-breed-odds: 1024
+  great-hog-milk-cooldown-seconds: 1200
+  eye-drop-odds: 8192
+
+  debug: false
+  tick-interval: 20
+  fun-mode: false

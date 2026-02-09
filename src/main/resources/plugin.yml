@@ -1,0 +1,14 @@
+name: HogmansCurse
+version: '1.0-beta1'
+main: com.softwaremongers.hogmansCurse.HogmansCursePlugin
+api-version: '1.21'
+commands:
+  hml:
+    description: Prints all players' Hog Madness values to the console
+    usage: /hml
+  gc:
+    description: Temp command to give a compass
+    usage: /gc
+  gh:
+    description: spawn great hog
+    usage: /gh
