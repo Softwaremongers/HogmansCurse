@@ -11,8 +11,12 @@ import com.softwaremongers.hogmansCurse.items.CurseMeterItem;
 import com.softwaremongers.hogmansCurse.meter.CurseMeterManager;
 import com.softwaremongers.hogmansCurse.tasks.HogMadnessTask;
 import com.softwaremongers.hogmansCurse.util.RandomScaleUtil;
+import net.minecraft.world.entity.monster.zombie.Zombie;
 import org.bukkit.NamespacedKey;
 import org.bukkit.attribute.Attribute;
+import org.bukkit.craftbukkit.v1_21_R7.CraftWorld;
+import org.bukkit.craftbukkit.v1_21_R7.entity.CraftPig;
+import org.bukkit.craftbukkit.v1_21_R7.entity.CraftZombie;
 import org.bukkit.entity.Pig;
 import org.bukkit.persistence.PersistentDataType;
 import org.bukkit.plugin.java.JavaPlugin;
@@ -135,7 +139,8 @@ public final class HogmansCursePlugin extends JavaPlugin {
             // Console sender
             printHogMadnessToConsole();
             return true;
-        }else if (command.getName().equalsIgnoreCase("gc")) {
+        }
+        else if (command.getName().equalsIgnoreCase("gc")) {
             if (!(sender instanceof Player player)) {
                 sender.sendMessage("This command can only be used by a player.");
                 return true;
@@ -177,6 +182,40 @@ public final class HogmansCursePlugin extends JavaPlugin {
             player.sendMessage("§5A great hog has been summoned.");
 
             return true;
+        }
+        else if (command.getName().equalsIgnoreCase("tp")){
+            if (!(sender instanceof Player player)) {
+                sender.sendMessage("This command can only be used by a player.");
+                return true;
+            }
+            if (!player.isOp()) {
+                player.sendMessage("§cYou must be an operator to use this command.");
+                return true;
+            }
+
+            Pig pig = player.getWorld().spawn(player.getLocation(), Pig.class);
+
+            double scale = RandomScaleUtil.generateGreatHogScale();
+            if (pig.getAttribute(Attribute.SCALE) != null) {
+                pig.getAttribute(Attribute.SCALE).setBaseValue(scale);
+            }
+            //pig.setCustomName(ChatColor.LIGHT_PURPLE + "Great Hog: " + scale );
+            //pig.setCustomNameVisible(false);
+
+            pig.getPersistentDataContainer().set(
+                    GREAT_HOG_KEY,
+                    PersistentDataType.BYTE,
+                    (byte) 1
+            );
+
+            player.sendMessage("§5A great hog has been summoned.");
+
+            net.minecraft.world.entity.animal.pig.Pig nmsPig = ((CraftPig) pig).getHandle();
+
+            nmsPig.goalSelector.removeAllGoals(goal -> true);
+            nmsPig.goalSelector.addGoal(0, new ParkourPigGoal(nmsPig));
+
+            return  true;
         }
 
         return false;

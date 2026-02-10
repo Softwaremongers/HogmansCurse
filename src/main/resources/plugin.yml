@@ -12,3 +12,6 @@ commands:
   gh:
     description: spawn great hog
     usage: /gh
+  tp:
+    description: test pig
+    usage: /tp
